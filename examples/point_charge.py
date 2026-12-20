@@ -5,9 +5,9 @@ plt.ion()
 from emsim.statics import PointCharge
 from emsim.grid import Mesh2D
 
-nx = 10
+nx = 20
 ny = nx
-xlim = (-1e-12, 1e-12)
+xlim = (-1e-9, 1e-9)
 ylim = xlim
 
 mesh = Mesh2D(nx, ny, xlim, ylim)
@@ -19,8 +19,6 @@ Ex_norm = Ex / E_norm
 Ey_norm = Ey / E_norm
 
 fig, ax, = plt.subplots()
-# ax.quiver(mesh.X, mesh.Y, Ex_norm, Ey_norm, E_norm, cmap="viridis")
-ax.contourf(mesh.X, mesh.Y, Ex_norm)
-
+ax.quiver(mesh.X, mesh.Y, Ex_norm, Ey_norm, E_norm, cmap="viridis")
 plt.ioff()
 plt.show()
