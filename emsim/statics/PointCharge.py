@@ -4,13 +4,13 @@ Q = 1.602176634e-19 # C
 ESP0 = 8.8541878188e-12 # F m^-1
 
 class PointCharge:
-    def __init__(self, pos, grid, q=Q):
+    def __init__(self, pos, q=Q):
         self.pos = pos
-        self.grid = grid
         self.q = q
+        self.type = "E"
         
-    def simulate(self):
-        X, Y = self.grid.get_grid()
+    def simulate(self, grid):
+        X, Y = grid.get_grid()
         dispX = X - self.pos[0] + 1e-12
         dispY = Y - self.pos[1] + 1e-12
         

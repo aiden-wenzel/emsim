@@ -13,3 +13,6 @@ class Mesh2D:
     
     def get_grid(self):
         return self.X, self.Y
+
+    def shape(self):
+        return self.X.shape
