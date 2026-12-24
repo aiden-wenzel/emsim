@@ -7,23 +7,28 @@ class InfiniteWire:
         self.I = I
         self.x0 = pos[0]
         self.y0 = pos[1]
+        self.z0 = pos[2]
         self.type = "B"
     
     def simulate(self, grid):
             # Translate the grid.
-            X, Y = grid.get_grid()
+            X, Y, Z= grid.get_grid()
             Xt = X - self.x0
             Yt = Y - self.y0
+            Zt = Z - self.z0
 
             # Compute in polar form.
             R = np.sqrt(Xt ** 2 + Yt ** 2)
             PHI = np.atan2(Yt, Xt)
+            Z = Zt
             B_phi = (MU0 * self.I) / (2 * np.pi * R + 1e-12)
 
             # Compute B in Cartesian form.
             B_x = -B_phi * np.sin(PHI)
             B_y = B_phi * np.cos(PHI)
-            return (B_x, B_y)
+            B_z = np.zeros_like(PHI)
+
+            return (B_x, B_y, B_z)
 
     def get_type(self):
         return self.type

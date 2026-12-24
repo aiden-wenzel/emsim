@@ -1,5 +1,5 @@
-from .Mesh2D import (
-        Mesh2D
+from .Mesh import (
+        Mesh
 )
 
-all = ["Mesh2D"]
+all = ["Mesh"]
