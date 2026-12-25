@@ -5,7 +5,12 @@ from .InfiniteWire import (
 from .PointCharge import(
         PointCharge
 )
+
+from .RingCharge import (
+    RingCharge
+)
 all = [
     "InfiniteWire",
-    "PointCharge"
+    "PointCharge",
+    "RingCharge"
 ]

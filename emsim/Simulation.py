@@ -40,8 +40,7 @@ class Simulation:
         Ex = self.E[0]
         Ey = self.E[1]
         Ez = self.E[2]
-        E_norm = np.sqrt(Ex ** 2 + Ey ** 2 + Ez ** 2)
-        return Ex / E_norm, Ey / E_norm, Ez / E_norm, E_norm
+        return Ex, Ey, Ez
 
     def get_B(self):
         Bx = self.B[0]

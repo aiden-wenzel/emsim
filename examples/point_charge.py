@@ -1,30 +1,31 @@
+import plotly.graph_objects as go
 import numpy as np
-import matplotlib.pyplot as plt
-plt.ion()
 
 from emsim import Simulation
 from emsim.statics import PointCharge
 
-nx = 20
+nx = 50
 ny = nx
 nz = nx
 xlim = (-1e-9, 1e-9)
 ylim = xlim
-zlim = (0, 1)
+zlim = xlim
 
 charge1 = PointCharge((0.0, 0.0, 0.0))
 sim = Simulation([charge1], (nx, ny, nz), xlim, ylim, zlim)
 sim.simulate()
-Ex_norm, Ey_norm, Ez_norm, E_norm = sim.get_E()
+Ex, Ey, Ez, = sim.get_E()
 
-fig, ax, = plt.subplots()
-ax.quiver(
-    sim.mesh.X[:, :, 0].squeeze(),
-    sim.mesh.Y[:, :, 0].squeeze(),
-    Ex_norm[:, :, 0].squeeze(),
-    Ey_norm[:, :, 0].squeeze(),
-    E_norm[:, :, 0].squeeze(),
-    cmap="viridis"
-)
-plt.ioff()
-plt.show()
+fig = go.Figure(data=go.Cone(
+    x=sim.mesh.X.ravel(),
+    y=sim.mesh.Y.ravel(),
+    z=sim.mesh.Z.ravel(),
+    u=Ex.ravel(),
+    v=Ey.ravel(),
+    w=Ez.ravel(),
+    colorscale="Plasma",
+    sizemode="scaled",
+))
+
+fig.update_layout(scene=dict(aspectmode="data"))
+fig.write_html("point_charge.html")
