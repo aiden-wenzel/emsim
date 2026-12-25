@@ -22,7 +22,7 @@ class PointCharge:
         Ey = a * dispY * (mags) ** -1
         Ez = a * dispZ * (mags) ** -1
 
-        return (Ex, Ey, Ez)
+        return np.stack([Ex, Ey, Ez])
 
     def get_type(self):
         return self.type

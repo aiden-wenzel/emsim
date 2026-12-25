@@ -30,7 +30,7 @@ class RingCharge:
                     Ey[i, j, k] = coef * quad(E_y_int, 0, 2*np.pi, args=(a,))[0]
                     Ez[i, j, k] = coef * quad(E_z_int, 0, 2*np.pi, args=(a,))[0]
 
-        return Ex, Ey, Ez
+        return np.stack([Ex, Ey, Ez])
     
     def get_type(self):
         return self.type

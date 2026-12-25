@@ -24,11 +24,11 @@ class InfiniteWire:
             B_phi = (MU0 * self.I) / (2 * np.pi * R + 1e-12)
 
             # Compute B in Cartesian form.
-            B_x = -B_phi * np.sin(PHI)
-            B_y = B_phi * np.cos(PHI)
-            B_z = np.zeros_like(PHI)
+            Bx = -B_phi * np.sin(PHI)
+            By = B_phi * np.cos(PHI)
+            Bz = np.zeros_like(PHI)
 
-            return (B_x, B_y, B_z)
+            return np.stack([Bx, By, Bz])
 
     def get_type(self):
         return self.type

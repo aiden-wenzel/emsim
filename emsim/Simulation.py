@@ -7,44 +7,25 @@ class Simulation:
         self.components = components
         self.mesh = Mesh(n[0], n[1], n[2], xlim, ylim, zlim)
 
-        mesh_shape = self.mesh.shape()
+        nx, ny, nz = self.mesh.shape()
+        stacked = (3, nx, ny, nz)
 
-        self.E = [
-                np.zeros(mesh_shape),
-                np.zeros(mesh_shape),
-                np.zeros(mesh_shape)
-                ]
-
-        self.B = [
-                np.zeros(mesh_shape),
-                np.zeros(mesh_shape),
-                np.zeros(mesh_shape)
-        ]
+        self.E = np.zeros(stacked)
+        self.B = np.zeros(stacked)
 
     def simulate(self):
         for comp in self.components:
             if comp.get_type() == "B":
-                Bx, By, Bz = comp.simulate(self.mesh)
-                self.B[0] += Bx
-                self.B[1] += By
-                self.B[2] += Bz
+                B = comp.simulate(self.mesh)
+                self.B += B
             elif comp.get_type() == "E":
-                Ex, Ey, Ez = comp.simulate(self.mesh)
-                self.E[0] += Ex
-                self.E[1] += Ey
-                self.E[2] += Ez
+                E = comp.simulate(self.mesh)
+                self.E += E
             else:
                 print("Invalid component type.")
 
     def get_E(self):
-        Ex = self.E[0]
-        Ey = self.E[1]
-        Ez = self.E[2]
-        return Ex, Ey, Ez
+        return self.E
 
     def get_B(self):
-        Bx = self.B[0]
-        By = self.B[1]
-        Bz = self.B[2]
-        B_norm = np.sqrt(Bx ** 2 + By ** 2 + Bz ** 2)
-        return Bx / B_norm, By / B_norm, Bz / B_norm, B_norm
+        return self.B

@@ -3,6 +3,7 @@ import numpy as np
 
 from emsim import Simulation
 from emsim.statics import PointCharge
+from emsim.util import extract_and_ravel
 
 nx = 50
 ny = nx
@@ -14,15 +15,16 @@ zlim = xlim
 charge1 = PointCharge((0.0, 0.0, 0.0))
 sim = Simulation([charge1], (nx, ny, nz), xlim, ylim, zlim)
 sim.simulate()
-Ex, Ey, Ez, = sim.get_E()
+E = sim.get_E()
+Ex, Ey, Ez = extract_and_ravel(E)
 
 fig = go.Figure(data=go.Cone(
     x=sim.mesh.X.ravel(),
     y=sim.mesh.Y.ravel(),
     z=sim.mesh.Z.ravel(),
-    u=Ex.ravel(),
-    v=Ey.ravel(),
-    w=Ez.ravel(),
+    u=Ex,
+    v=Ey,
+    w=Ez,
     colorscale="Plasma",
     sizemode="scaled",
 ))
